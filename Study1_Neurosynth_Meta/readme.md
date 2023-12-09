@@ -1,4 +1,4 @@
-#  Study 1 VMPFC Neurosynth Meta Analysis
+#  Codes for Study 1 VMPFC Neurosynth Meta Analysis
 
 <p align="left"> NSplus: Function extraction of VMPFC from Neurosynth by reverse inference posterior probability of terms ranking using NSplus that based on Neurosynth Tool (https://github.com/meng-du/NSplus); </p>
 
