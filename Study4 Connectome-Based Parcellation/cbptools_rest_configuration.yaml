@@ -1,0 +1,71 @@
+modality: rsfmri
+data:
+  confounds:
+    apply: false
+  participants:
+    delimiter: "\t"
+    file: ../participants.csv
+    index_column: participant_id
+  masks:
+    seed: ../vmpfc_mask.nii.gz
+    target: ../MNI152_T1_2mm_brain_mask.nii.gz
+    space: standard
+  time_series: ../DATA/{participant_id}/{participant_id}_rsfMRI.nii.gz
+parameters:
+  masking:
+    seed:
+      binarization: 0.0
+      median_filtering:
+        apply: true
+        distance: 1
+    target:
+      binarization: 0.0
+      remove_seed:
+        apply: false
+      subsampling: false
+  connectivity:
+    arctanh_transform:
+      apply: true
+    band_pass_filtering:
+      apply: true
+      band:
+      - 0.01
+      - 0.1
+      tr: 0.80
+    low_variance_error:
+      apply: false
+      in_seed: 0.1
+      in_target: 0.1
+    pca_transform:
+      apply: true
+      components: 0.95
+    smoothing:
+      apply: true
+      fwhm: 6
+  clustering:
+    method: kmeans
+    n_clusters:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    cluster_options:
+      algorithm: auto
+      init: k-means++
+      max_iter: 1000
+      n_init: 256
+    grouping:
+      linkage: complete
+      method: mode
+    validity:
+      internal:
+      - silhouette_score
+      - davies_bouldin_score
+      - calinski_harabasz_score
+      similarity: adjusted_rand_score
+  report:
+    figure_format: svg
+    individual_plots: true
+    benchmark: true
+    compress_output: true
